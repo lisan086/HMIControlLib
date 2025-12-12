@@ -1,0 +1,287 @@
+﻿<UserControl
+    x:Class="HMIControlLib.MainLayout"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:HMIControlLib"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="900"
+    d:DesignWidth="1400"
+    mc:Ignorable="d">
+
+    <!--  Viewbox 保证界面随窗口大小自动缩放  -->
+    <Viewbox Stretch="Uniform">
+
+        <!--  主画布：深色背景  -->
+        <Canvas
+            Width="1400"
+            Height="900"
+            ClipToBounds="True">
+
+            <!--  ==========================================================  -->
+            <!--  1. 背景层：设备底图  -->
+            <!--  ==========================================================  -->
+            <!--  请将 Source 改为您本地图片的绝对路径，例如 C:\Images\bg.png  -->
+            <!--  为了预览效果，我加了一个灰色矩形模拟设备区域  -->
+            <!--<Border
+                Canvas.Left="300"
+                Canvas.Top="150"
+                Width="800"
+                Height="600"
+                Panel.ZIndex="0"
+                Background="#252526"
+                BorderBrush="#444"
+                BorderThickness="2">
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="20"
+                    Foreground="#555"
+                    Text="设备底图区域 (请替换 Image Source)" />
+            </Border>-->
+
+            <Image
+                Canvas.Left="240"
+                Canvas.Top="150"
+                Width="800"
+                Height="600"
+                Panel.ZIndex="1"
+                Opacity="0.8"
+                Source="/HMIControlLib;component/图片1.png"
+                Stretch="Uniform" />
+
+
+            <!--  ==========================================================  -->
+            <!--  2. 线条层 (HMILine)  -->
+            <!--  ZIndex=5: 保证线在背景之上，但在卡片之下  -->
+            <!--  ==========================================================  -->
+
+            <!--  左侧连线：NG料框 -> 设备左侧模组  -->
+            <local:HMILine
+                Panel.ZIndex="5"
+                LineColor="#FF4444"
+                Side="Right"
+                SourceCardName="cardNG1"
+                TargetPoint="430,393" />
+            <local:HMILine
+                Panel.ZIndex="5"
+                LineColor="#FF4444"
+                Side="Right"
+                SourceCardName="cardNGDown"
+                TargetPoint="430,509" />
+
+            <!--  右侧连线：上下料框 -> 设备右侧输送带  -->
+            <local:HMILine
+                Panel.ZIndex="5"
+                LineColor="#FF4444"
+                Side="Left"
+                SourceCardName="cardUp"
+                TargetPoint="795,407" />
+            <local:HMILine
+                Panel.ZIndex="5"
+                LineColor="#FF4444"
+                Side="Left"
+                SourceCardName="cardOKDown"
+                TargetPoint="795,491" />
+
+            <local:HMILine
+                Panel.ZIndex="5"
+                LineColor="#FF4444"
+                Side="Left"
+                SourceCardName="cardTool3"
+                TargetPoint="795,530" />
+
+            <local:HMILine
+                Panel.ZIndex="5"
+                LineColor="#FF4444"
+                Side="Left"
+                SourceCardName="cardTool12"
+                TargetPoint="795,379" />
+
+
+            <!--  机械手连线：最右侧 -> 设备中心  -->
+            <local:HMILine
+                Panel.ZIndex="5"
+                LineColor="#FF4444"
+                Side="Left"
+                SourceCardName="cardRobot"
+                TargetPoint="669,450" />
+
+
+            <!--  ==========================================================  -->
+            <!--  3. 卡片层 (HMICard)  -->
+            <!--  ZIndex=10: 保证卡片在最上层  -->
+            <!--  HeaderColor: 使用了类似截图的深青蓝色 #006080  -->
+            <!--  ==========================================================  -->
+
+            <!--  左侧：NG料框  -->
+            <local:HMICard
+                x:Name="cardNG1"
+                Title="NG料框"
+                Canvas.Left="110"
+                Canvas.Top="204"
+                Height="166"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Panel.ZIndex="10"
+                HeaderColor="#006080"
+                Value="状态: 正常&#x0a;数量: 10" />
+
+            <local:HMICard
+                x:Name="cardNGDown"
+                Title="NG下料"
+                Canvas.Left="110"
+                Canvas.Top="506"
+                Height="164"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Panel.ZIndex="10"
+                HeaderColor="#006080"
+                Value="状态: 等待&#x0a;数量: 0" />
+
+            <!--  上方：小车 (3号、4号)  -->
+            <local:HMICard
+                x:Name="cardCar3"
+                Title="3号小车"
+                Canvas.Left="420"
+                Canvas.Top="20"
+                Panel.ZIndex="10"
+                HeaderColor="#006080"
+                Value="节点: Node1&#x0a;电量: 80%" />
+
+            <local:HMICard
+                x:Name="cardCar4"
+                Title="4号小车"
+                Canvas.Left="620"
+                Canvas.Top="20"
+                Panel.ZIndex="10"
+                HeaderColor="#006080"
+                Value="节点: Node1&#x0a;电量: 100%" />
+
+            <!--  下方：小车 (2号、1号)  -->
+            <local:HMICard
+                x:Name="cardCar2"
+                Title="2号小车"
+                Canvas.Left="420"
+                Canvas.Top="760"
+                Panel.ZIndex="10"
+                HeaderColor="#006080"
+                Value="节点: Node1&#x0a;状态: 行驶中" />
+
+            <local:HMICard
+                x:Name="cardCar1"
+                Title="1号小车"
+                Canvas.Left="620"
+                Canvas.Top="760"
+                Panel.ZIndex="10"
+                HeaderColor="#006080"
+                Value="节点: Node1&#x0a;状态: 就绪" />
+
+            <!--  右侧：上下料框  -->
+            <local:HMICard
+                x:Name="cardUp"
+                Title="上料框"
+                Canvas.Left="950"
+                Canvas.Top="250"
+                Panel.ZIndex="10"
+                HeaderColor="#006080"
+                Value="状态: 供料中&#x0a;剩余: 100" />
+
+            <local:HMICard
+                x:Name="cardOKDown"
+                Title="下料框"
+                Canvas.Left="950"
+                Canvas.Top="550"
+                Panel.ZIndex="10"
+                HeaderColor="#006080"
+                Value="状态: 接收中&#x0a;已收: 50" />
+
+            <!--  最右侧：机械手 (大卡片)  -->
+            <local:HMICard
+                x:Name="cardRobot"
+                Title="机械手"
+                Canvas.Left="1180"
+                Canvas.Top="200"
+                Width="200"
+                Height="500"
+                Panel.ZIndex="10"
+                HeaderColor="#006080"
+                Value="节点: Node1&#x0a;状态: 运行中&#x0a;坐标: [120, 30, 50]&#x0a;报警: 无&#x0a;当前工具: 吸盘" />
+            <local:HMICard
+                x:Name="cardTool3"
+                Title="机械手工具3"
+                Canvas.Left="949"
+                Canvas.Top="709"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Panel.ZIndex="10"
+                HeaderColor="#006080"
+                Value="状态: 接收中&#xA;已收: 50" />
+            <local:HMICard
+                x:Name="cardTool12"
+                Title="机械手工具12"
+                Canvas.Left="949"
+                Canvas.Top="114"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Panel.ZIndex="10"
+                HeaderColor="#006080"
+                Value="状态: 供料中&#xA;剩余: 100" />
+            <Ellipse
+                x:Name="elHeartState1"
+                Canvas.Left="150"
+                Canvas.Top="50"
+                Width="20"
+                Height="20"
+                Panel.ZIndex="99"
+                Fill="Red"
+                Stroke="Black"
+                StrokeThickness="1" />
+            <Ellipse
+                x:Name="elHeartState2"
+                Canvas.Left="150"
+                Canvas.Top="80"
+                Width="20"
+                Height="20"
+                Panel.ZIndex="99"
+                Fill="Red"
+                Stroke="Black"
+                StrokeThickness="1" />
+            <local:HMICard
+                x:Name="cardHeart"
+                Title="本机心跳"
+                Canvas.Left="37"
+                Canvas.Top="8"
+                Height="164"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Panel.ZIndex="10"
+                HeaderColor="#006080"
+                Value="本机心跳：&#xA;&#xA;PLC心跳：&#xA;&#xA;视觉心跳：&#xA;&#xA;机器人心跳：" />
+            <Ellipse
+                x:Name="elHeartState3"
+                Canvas.Left="150"
+                Canvas.Top="110"
+                Width="20"
+                Height="20"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Panel.ZIndex="99"
+                Fill="Red"
+                Stroke="Black"
+                StrokeThickness="1" />
+            <Ellipse
+                x:Name="elHeartState4"
+                Canvas.Left="150"
+                Canvas.Top="140"
+                Width="20"
+                Height="20"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Panel.ZIndex="99"
+                Fill="Red"
+                Stroke="Black"
+                StrokeThickness="1" />
+        </Canvas>
+    </Viewbox>
+</UserControl>

@@ -1,0 +1,222 @@
+﻿<UserControl
+    x:Class="HMIControlLib.HMICard"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Width="200"
+    Height="120"
+    MouseLeftButtonDown="UserControl_MouseLeftButtonDown"
+    MouseLeftButtonUp="UserControl_MouseLeftButtonUp"
+    MouseMove="UserControl_MouseMove">
+
+    <!--<Grid x:Name="GridMain" Margin="0">
+        <Ellipse
+            x:Name="elConnectPointLeft"
+            Width="30"
+            Height="30"
+            Margin="-15,0,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Center"
+            Panel.ZIndex="999"
+            Fill="#FFF1F3F7"
+            Stroke="Black"
+            StrokeThickness="3" />
+        <Ellipse
+            x:Name="elConnectPointRight"
+            Width="30"
+            Height="30"
+            Margin="0,0,-15,0"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Center"
+            Panel.ZIndex="999"
+            Fill="#FFF1F3F7"
+            Stroke="Black"
+            StrokeThickness="3" />
+
+        <Rectangle
+            x:Name="rt"
+            Margin="0"
+            Fill="#FF3E3E3E"
+            RadiusX="20"
+            RadiusY="20"
+            Stroke="Black"
+            StrokeThickness="3" />
+        <StackPanel
+            x:Name="sPanel"
+            Margin="0,0,0,20"
+            Orientation="Vertical">
+            <Grid
+                Height="50"
+                Margin="3,3,3,0"
+                VerticalAlignment="Top">
+                <Rectangle
+                    Margin="0"
+                    Fill="#FF115F89"
+                    RadiusX="18"
+                    RadiusY="18" />
+                <Rectangle
+                    Height="25"
+                    Margin="0"
+                    VerticalAlignment="Bottom"
+                    Fill="#FF115F89" />
+                <Path
+                    Height="3"
+                    Margin="-3,48,-3,0"
+                    Data="M10,40 L229.8,40"
+                    Fill="Black"
+                    Stretch="Fill"
+                    Stroke="Black"
+                    StrokeThickness="5" />
+                <Button
+                    x:Name="btnCollapse"
+                    Width="20"
+                    Height="20"
+                    Margin="0,0,10,0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Background="#FF70ABC9"
+                    BorderBrush="Black"
+                    Click="btnCollapse_Click"
+                    Content="-" />
+                <TextBlock
+                    x:Name="txtTitle"
+                    Margin="0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Background="{x:Null}"
+                    FontWeight="Bold"
+                    Foreground="White"
+                    Text="标题" />
+            </Grid>
+
+
+            <Grid Height="50" VerticalAlignment="Top">
+                <Label
+                    Margin="5,0,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Content="节点名称："
+                    Foreground="White" />
+
+                <TextBlock
+                    x:Name="labNode"
+                    Margin="75,0,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Foreground="White"
+                    Text="Node1" />
+            </Grid>
+
+            <StackPanel
+                x:Name="PubPanel"
+                Margin="5,0,5,0"
+                Orientation="Vertical">
+                <TextBlock
+                    x:Name="txtSubTitle"
+                    Margin="0,0,0,5"
+                    FontSize="14"
+                    FontWeight="Bold"
+                    Foreground="White"
+                    Text="Title" />
+                <TextBlock
+                    x:Name="txtValue"
+                    FontSize="12"
+                    Foreground="White"
+                    Text="Value..."
+                    TextWrapping="Wrap" />
+            </StackPanel>
+
+
+
+        </StackPanel>
+
+    </Grid>-->
+
+    <!--  允许连接点画在边界上  -->
+    <Grid>
+        <!--  1. 卡片主体  -->
+        <Border
+            x:Name="MainBorder"
+            Margin="10,0,10,0"
+            Background="#333333"
+            BorderBrush="Black"
+            BorderThickness="1"
+            CornerRadius="8">
+            <!--  左右留白给连接点  -->
+
+            <Border.Effect>
+                <DropShadowEffect
+                    BlurRadius="10"
+                    Opacity="0.5"
+                    ShadowDepth="3"
+                    Color="Black" />
+            </Border.Effect>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30" />
+                    <!--  标题栏高度  -->
+                    <RowDefinition Height="*" />
+                    <!--  内容区  -->
+                </Grid.RowDefinitions>
+
+                <!--  标题栏  -->
+                <Border
+                    Grid.Row="0"
+                    Padding="10,0,5,0"
+                    Background="{Binding HeaderColor, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                    CornerRadius="8,8,0,0">
+                    <Grid>
+                        <TextBlock
+                            x:Name="txtTitle"
+                            VerticalAlignment="Center"
+                            FontWeight="Bold"
+                            Foreground="White"
+                            Text="Title" />
+                        <!--  模拟最小化按钮  -->
+                        <Button
+                            Width="20"
+                            Height="20"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Content="-"
+                            Foreground="White" />
+                    </Grid>
+                </Border>
+
+                <!--  内容区  -->
+                <StackPanel Grid.Row="1" Margin="10">
+                    <TextBlock
+                        x:Name="txtValue"
+                        Margin="0,2,0,0"
+                        Foreground="White"
+                        Text="Value..." />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!--  2. 左侧连接点 (Anchor Left)  -->
+        <Ellipse
+            x:Name="AnchorLeft"
+            Width="14"
+            Height="14"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Center"
+            Fill="White"
+            Stroke="#333"
+            StrokeThickness="1" />
+
+        <!--  3. 右侧连接点 (Anchor Right)  -->
+        <Ellipse
+            x:Name="AnchorRight"
+            Width="14"
+            Height="14"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Center"
+            Fill="White"
+            Stroke="#333"
+            StrokeThickness="1" />
+    </Grid>
+
+</UserControl>

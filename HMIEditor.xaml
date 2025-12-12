@@ -1,0 +1,29 @@
+﻿<UserControl
+    x:Class="HMIControlLib.HMIEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:HMIControlLib"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Viewbox Stretch="Uniform">
+        <Canvas
+            x:Name="mainCanvas"
+            Width="1200"
+            Height="800"
+            Background="#1E1E1E">
+            <!--  背景图 (居中放置)  -->
+            <!--  假设图片实际内容在中间，我们留出四周放卡片  -->
+            <Image
+                x:Name="bgImage"
+                Canvas.Left="200"
+                Canvas.Top="100"
+                Width="800"
+                Height="600"
+                Stretch="Uniform" />
+
+            <!--  卡片和线条将动态添加到这里  -->
+        </Canvas>
+    </Viewbox>
+</UserControl>
